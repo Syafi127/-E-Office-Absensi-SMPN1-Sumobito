@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Office - Absensi & Izin</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#EEF2F7}.phone{max-width:420px;margin:auto;padding:18px 16px 100px}
+.hero{background:#2563EB;color:#fff;border-radius:20px;padding:18px;text-align:center}.hero h1{font-size:32px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;margin-top:8px;font-size:14px}
+.biru{background:#2563EB;color:#fff}.hijau{background:#16A34A;color:#fff}.putih{background:#fff;border:1px solid #ddd}
+.badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold}.kuning{background:#FEF3C7}.hijau2{background:#DCFCE7}.merah{background:#FEE2E2}
+table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:11px;color:#999}.bottom div.on{color:#2563EB;font-weight:bold}
+.hidden{display:none}input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;outline:none}
+</style></head><body><div class="phone">
+
+<!-- HALAMAN 1 : ABSENSI -->
+<div id="p1">
+<h2>Halo, Budi 👋<br><span style="color:#2563EB">E-OFFICE</span></h2>
+<p style="font-size:12px;color:#666;margin-top:4px">SMPN 1 Sumobito • Selasa, 8 Des 2026</p>
+<div class="hero"><p id="jam" style="font-size:13px">--:--:--</p><h1 id="jamBesar">08:00:00</h1><p id="lokasi">📍 Lokasi: Belum dideteksi</p><p id="statusAbsen">Status: Belum Absen</p></div>
+<div class="card"><b>Absensi Hari Ini</b><p style="font-size:12px;color:#666;margin:6px 0">Check-In: <span id="in">-</span><br>Check-Out: <span id="out">-</span><br>Total Kerja: <span id="total">-</span></p>
+<button class="btn hijau" onclick="checkIn()">✅ CHECK-IN SEKARANG</button>
+<button class="btn biru" onclick="checkOut()">🏠 CHECK-OUT</button>
+<button class="btn putih" onclick="getLokasi()">📍 Ambil Lokasi Saya</button></div>
+<div class="card"><b>⚠️ Info</b><p style="font-size:12px;margin-top:6px">Check-In lewat jam 08.00 = Otomatis <span class="badge merah">TERLAMBAT</span></p></div>
+</div>
+
+<!-- HALAMAN 2 : IZIN -->
+<div id="p2" class="hidden"><h2>Pengajuan Izin / Cuti</h2>
+<div class="card"><label>Jenis Izin</label><select id="jenis"><option>Sakit</option><option>Izin Pribadi</option><option>Cuti Tahunan</option><option>Dinas Luar</option></select>
+<label>Tanggal</label><input type="date" id="tgl">
+<label>Alasan</label><textarea id="alasan" placeholder="Tulis alasan..."></textarea>
+<label>Upload Surat (Foto)</label><input type="file">
+<button class="btn biru" onclick="ajukan()">Kirim Pengajuan</button></div>
+<div class="card"><b>Riwayat Pengajuan</b><div id="riwayat"><p style="font-size:12px;margin-top:6px">Belum ada pengajuan.</p></div></div>
+</div>
+
+<!-- HALAMAN 3 : REKAP HR -->
+<div id="p3" class="hidden"><h2>Rekap HR</h2>
+<div class="card"><b>Rekap Hari Ini - 8 Des 2026</b>
+<table><tr><th>Nama</th><th>Masuk</th><th>Status</th></tr>
+<tr><td>Budi</td><td id="rBudi">-</td><td><span class="badge hijau2" id="sBudi">Hadir</span></td></tr>
+<tr><td>Sari</td><td>08:15</td><td><span class="badge merah">Telat 15m</span></td></tr>
+<tr><td>Andi</td><td>-</td><td><span class="badge kuning">Izin Sakit</span></td></tr>
+<tr><td>Dewi</td><td>07:50</td><td><span class="badge hijau2">Hadir</span></td></tr>
+</table>
+<p style="font-size:11px;color:#666;margin-top:8px">Total: 4 Karyawan • 2 Hadir • 1 Telat • 1 Izin</p></div>
+<div class="card"><b>Filter Cepat</b><button class="btn putih" onclick="alert('Menampilkan yang Telat saja: Sari (08:15)')">Lihat yang Telat Saja</button><button class="btn putih" onclick="alert('Menampilkan yang Izin saja: Andi (Sakit)')">Lihat yang Izin Saja</button></div>
+</div>
+
+</div>
+<div class="bottom"><div id="n1" class="on" onclick="go('p1')">🕐<br>Absensi</div><div id="n2" onclick="go('p2')">📝<br>Izin / Cuti</div><div id="n3" onclick="go('p3')">📊<br>Rekap HR</div></div>
+<script>
+setInterval(()=>{let d=new Date();document.getElementById('jamBesar').innerText=d.toLocaleTimeString('id-ID');document.getElementById('jam').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
+function go(p){['p1','p2','p3'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.getElementById('n1').className=p=='p1'?'on':'';document.getElementById('n2').className=p=='p2'?'on':'';document.getElementById('n3').className=p=='p3'?'on':'';window.scrollTo(0,0)}
+function checkIn(){let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('in').innerText=jam;document.getElementById('rBudi').innerText=jam;let telat=new Date().getHours()>=8&&new Date().getMinutes()>0;document.getElementById('statusAbsen').innerText=telat?'Status: TERLAMBAT 🔴':'Status: Hadir Tepat Waktu ✅';document.getElementById('sBudi').innerText=telat?'Telat':'Hadir';alert('✅ Check-In Berhasil Jam '+jam)}
+function checkOut(){let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('out').innerText=jam;document.getElementById('total').innerText='8 Jam 05 Menit';alert('🏠 Check-Out Berhasil Jam '+jam)}
+function getLokasi(){if(navigator.geolocation){document.getElementById('lokasi').innerText='📍 Mendeteksi lokasi...';navigator.geolocation.getCurrentPosition(pos=>{document.getElementById('lokasi').innerText='📍 Lokasi: Lat '+pos.coords.latitude.toFixed(4)+', Lng '+pos.coords.longitude.toFixed(4)+' (Lumajang)'});}else{document.getElementById('lokasi').innerText='📍 Lokasi: SMPN 1 Sumobito, Lumajang'}}
+function ajukan(){let j=document.getElementById('jenis').value;let t=document.getElementById('tgl').value;document.getElementById('riwayat').innerHTML='<p style="font-size:12px;margin-top:6px">📝 '+j+' • '+t+' • <span class="badge kuning">Menunggu Persetujuan</span></p>';alert('✅ Pengajuan '+j+' Berhasil Dikirim ke HR!')}
+</script></body></html>
