@@ -1,39 +1,51 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-Office SMPN 1 Sumobito</title><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#EEF2F7}.phone{max-width:420px;margin:auto;padding:18px 16px 100px}
-.hero{background:#2563EB;color:#fff;border-radius:20px;padding:18px;text-align:center}.hero h1{font-size:30px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;margin-top:8px;font-size:14px}
-.biru{background:#2563EB;color:#fff}.hijau{background:#16A34A;color:#fff}.putih{background:#fff;border:1px solid #ddd}
+<title>E-Office | SMPN 1 Sumobito</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F1F4F8;color:#1E293B}.phone{max-width:430px;margin:auto;padding:0 0 90px;background:#fff;min-height:100vh}
+.topbar{background:#0F2A4D;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;background:#fff;color:#0F2A4D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.topbar small{color:#CBD5E1;font-size:11px;letter-spacing:.5px}
+.topbar b{font-size:15px}
+.hero2{padding:22px 20px 10px;text-align:center;border-bottom:1px solid #E2E8F0}
+.hero2 .tgl{font-size:12px;color:#64748B;margin-bottom:6px}
+.hero2 h1{font-size:44px;font-weight:300;letter-spacing:1px;color:#0F2A4D}
+.hero2 h1 span{font-weight:700}
+.hero2 .status{margin:12px auto 0;display:inline-block;background:#EFF6FF;color:#1D4ED8;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;margin:14px 20px 0}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#0F2A4D;border-bottom:1px solid #E2E8F0;padding-bottom:10px;margin-bottom:10px}
+label{font-size:12px;color:#475569;font-weight:600}
+select,input,textarea{width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:10px;margin:6px 0 10px;outline:none;font-size:14px;background:#F8FAFC}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:700;margin-top:8px;font-size:14px;cursor:pointer}
+.biru{background:#0F2A4D;color:#fff}.hijau{background:#0E7A4B;color:#fff}.putih{background:#fff;border:1px solid #CBD5E1;color:#334155}
+.info{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed #E2E8F0}
 .badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold}.kuning{background:#FEF3C7}.hijau2{background:#DCFCE7}.merah{background:#FEE2E2}
-table{width:100%;font-size:11px;border-collapse:collapse;margin-top:8px}th,td{padding:7px;border-bottom:1px solid #eee;text-align:left}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-.bottom div{text-align:center;font-size:11px;color:#999}.bottom div.on{color:#2563EB;font-weight:bold}
-.hidden{display:none}input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;outline:none}
+table{width:100%;font-size:11px;border-collapse:collapse;margin-top:8px}th,td{padding:7px;border-bottom:1px solid #eee;text-align:left}th{background:#F8FAFC}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #E2E8F0}
+.bottom div{text-align:center;font-size:11px;color:#94A3B8}.bottom div.on{color:#0F2A4D;font-weight:bold}
+.hidden{display:none}.wrap{padding:18px 20px}.wrap h2{font-size:20px;color:#0F2A4D}.wrap p.sub{font-size:12px;color:#64748B;margin:4px 0 12px}
+.stat{display:flex;gap:10px;margin-top:12px}.stat div{flex:1;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:18px;color:#0F2A4D}.stat span{font-size:11px;color:#64748B}
 </style></head><body><div class="phone">
-<div id="p1"><h2>Halo, <span id="namaTop">SUGENG HARIYANTO</span> 👋<br><span style="color:#2563EB">E-OFFICE</span></h2><p style="font-size:12px;color:#666;margin-top:4px">SMPN 1 Sumobito • Selasa, 8 Des 2026 • 30 Guru</p>
-<div class="hero"><p id="jam" style="font-size:13px">--:--:--</p><h1 id="jamBesar">08:00:00</h1><p id="lokasi">📍 Lokasi: Belum dideteksi</p><p id="statusAbsen">Status: Belum Absen</p></div>
-<div class="card"><b>Pilih Nama Kamu</b><select id="pilihGuru" onchange="gantiNama()"></select>
-<p style="font-size:12px;color:#666;margin:6px 0">Check-In: <span id="in">-</span><br>Check-Out: <span id="out">-</span></p>
-<button class="btn hijau" onclick="checkIn()">✅ CHECK-IN SEKARANG</button>
-<button class="btn biru" onclick="checkOut()">🏠 CHECK-OUT</button>
-<button class="btn putih" onclick="getLokasi()">📍 Ambil Lokasi Saya</button></div></div>
-<div id="p2" class="hidden"><h2>Pengajuan Izin / Cuti</h2><div class="card"><label>Nama Guru</label><select id="pilihIzin"></select><label>Jenis Izin</label><select id="jenis"><option>Sakit</option><option>Izin Pribadi</option><option>Cuti Tahunan</option><option>Dinas Luar</option></select><label>Tanggal</label><input type="date" id="tgl"><label>Alasan</label><textarea id="alasan" placeholder="Tulis alasan..."></textarea><label>Upload Surat (Foto)</label><input type="file"><button class="btn biru" onclick="ajukan()">Kirim Pengajuan</button></div><div class="card"><b>Riwayat Pengajuan</b><div id="riwayat"><p style="font-size:12px;margin-top:6px">Belum ada pengajuan.</p></div></div></div>
-<div id="p3" class="hidden"><h2>Rekap HR - 30 Guru</h2><div class="card"><b>Rekap Hari Ini - 8 Des 2026</b><p style="font-size:11px;color:#666;margin-top:4px">Total: 30 Guru • <span id="stat">30 Belum Absen</span></p><table><tr><th>No</th><th>Nama</th><th>Masuk</th><th>Status</th></tr><tbody id="tabelGuru"></tbody></table></div><div class="card"><b>Filter Cepat</b><button class="btn putih" onclick="alert('Yang Telat: Lihat di tabel yang statusnya merah')">Lihat yang Telat Saja</button><button class="btn putih" onclick="alert('Yang Izin: Lihat di tabel yang statusnya kuning')">Lihat yang Izin Saja</button></div></div>
-</div><div class="bottom"><div id="n1" class="on" onclick="go('p1')">🕐<br>Absensi</div><div id="n2" onclick="go('p2')">📝<br>Izin / Cuti</div><div id="n3" onclick="go('p3')">📊<br>Rekap HR</div></div>
+<div id="p1">
+<div class="topbar"><div class="logo">S1</div><div><small>SMP NEGERI 1 SUMOBITO</small><br><b>E-OFFICE</b><br><small>Kab. Jombang • Jawa Timur</small></div></div>
+<div class="hero2"><p class="tgl" id="jam">Selasa, 8 Desember 2026</p><h1 id="jamBesar">08:00<span>:00</span></h1><p style="font-size:12px;color:#64748B;margin-top:4px" id="lokasi">Lokasi belum dideteksi • Sumobito, Jombang</p><div class="status" id="statusAbsen">● Belum Melakukan Absensi</div></div>
+<div class="card"><h3>Selamat Datang</h3><p style="font-size:14px"><b id="namaTop">SUGENG HARIYANTO</b></p><p style="font-size:12px;color:#64748B">Guru / Staff • SMPN 1 Sumobito</p><div style="margin-top:12px"><label>Pilih Nama Anda</label><select id="pilihGuru" onchange="gantiNama()"></select></div>
+<div class="info"><span>Check-In</span><b id="in">-</b></div><div class="info"><span>Check-Out</span><b id="out">-</b></div><div class="info"><span>Status Kehadiran</span><b>Terhubung ke Sistem</b></div></div>
+<div class="card"><h3>Absensi Hari Ini</h3><button class="btn hijau" onclick="checkIn()">Check-In Sekarang</button><button class="btn biru" onclick="checkOut()">Check-Out</button><button class="btn putih" onclick="getLokasi()">Perbarui Lokasi</button><p style="font-size:11px;color:#64748B;margin-top:10px;text-align:center">Check-In setelah pukul 08.00 dicatat sebagai Terlambat oleh sistem.</p></div>
+<div class="stat"><div><b>48</b><br><span>Total Guru & Staff</span></div><div><b>08.00</b><br><span>Jam Masuk</span></div><div><b>15.30</b><br><span>Jam Pulang</span></div></div>
+</div>
+<div id="p2" class="hidden"><div class="wrap"><h2>Pengajuan Izin / Cuti</h2><p class="sub">Silakan isi formulir berikut untuk pengajuan resmi.</p><div class="card" style="margin:0"><label>Nama Guru</label><select id="pilihIzin"></select><label>Jenis Izin</label><select id="jenis"><option>Sakit</option><option>Izin Pribadi</option><option>Cuti Tahunan</option><option>Dinas Luar</option></select><label>Tanggal</label><input type="date" id="tgl"><label>Alasan</label><textarea id="alasan" placeholder="Tulis alasan..."></textarea><label>Lampiran Surat</label><input type="file"><button class="btn biru" onclick="ajukan()">Kirim Pengajuan</button></div><div class="card"><b style="font-size:13px">Riwayat Pengajuan</b><div id="riwayat"><p style="font-size:12px;margin-top:6px;color:#64748B">Belum ada pengajuan.</p></div></div></div></div>
+<div id="p3" class="hidden"><div class="wrap"><h2>Rekap Kehadiran</h2><p class="sub">Data kehadiran 48 Guru & Staff • SMPN 1 Sumobito</p><div class="card" style="margin:0"><b style="font-size:13px">Rekap Hari Ini</b><table><tr><th>No</th><th>Nama</th><th>Masuk</th><th>Status</th></tr><tbody id="tabelGuru"></tbody></table></div><div class="card"><b style="font-size:13px">Filter Cepat</b><button class="btn putih" onclick="alert('Yang Telat: Lihat di tabel yang statusnya merah')">Lihat yang Terlambat</button><button class="btn putih" onclick="alert('Yang Izin: Lihat di tabel yang statusnya kuning')">Lihat yang Izin</button></div></div></div>
+</div><div class="bottom"><div id="n1" class="on" onclick="go('p1')">Beranda</div><div id="n2" onclick="go('p2')">Izin / Cuti</div><div id="n3" onclick="go('p3')">Rekap HR</div></div>
 <script>
-let guru=["SUGENG HARIYANTO, S.Pd., M.Pd","ERNI, S.Pd","SUSI YULIATI, S.Pd","AGUS WINTOKO, S.Pd","AGUS SALIM, S.Pd","BUDI SUKARLIN, S.Pd","RIZAL HERMAWAN, S.Pd","ARIS SYINTIA, S.Pd","Farida Khatmayati, S.Pd","Gandes Eska Rizki, S.E","Bagus Wicaksono, S.Pd","Joko Adi Triswanto, S.Pd","Kiki Amrullah Hanafi","Ririn Nafianah, S.Pd","Ali Masihar, S.Ag","Ahmad Mukhsinin, S.Pd.I","Tatik Hidayati, S.Pd","Ebyd Rohmawan, S.Pd","Ebyd Rohmawan, S.Pd","Etik Purwiyanti S.Pd","Zainuri, S.Pd","Abdul Wahab, S.Pd","Heni Wahyuni, S.Pd","Eka Danik Sunarsih, S.Pd","Drs. Bambang Santoso","Citra Ulfa, S.Pd","Lydia Kriestina, S.Pd","Mu’tamarotin, S.Pd","Nanik Masruroh, S.Si","Siti fatimah, S.Pd"];
-let data={};guru.forEach((g,i)=>{data[g]={masuk:"-",status:"Belum Absen",kelas:"kuning"}});
-function render(){let h="";guru.forEach((g,i)=>{let d=data[g];h+='<tr><td>'+(i+1)+'</td><td>'+g+'</td><td>'+d.masuk+'</td><td><span class="badge '+d.kelas+'">'+d.status+'</span></td></tr>'});document.getElementById('tabelGuru').innerHTML=h;
-let s=document.getElementById('pilihGuru');let s2=document.getElementById('pilihIzin');if(s.options.length==0){guru.forEach(g=>{s.innerHTML+='<option>'+g+'</option>';s2.innerHTML+='<option>'+g+'</option>'})}}
-render();
-setInterval(()=>{let d=new Date();document.getElementById('jamBesar').innerText=d.toLocaleTimeString('id-ID');document.getElementById('jam').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
+let guru=["SUGENG HARIYANTO, S.Pd., M.Pd","ERNI, S.Pd","SUSI YULIATI, S.Pd","AGUS WINTOKO, S.Pd","AGUS SALIM, S.Pd","BUDI SUKARLIN, S.Pd","RIZAL HERMAWAN, S.Pd","ARIS SYINTIA, S.Pd","Farida Khatmayati, S.Pd","Gandes Eska Rizki, S.E","Bagus Wicaksono, S.Pd","Joko Adi Triswanto, S.Pd","Kiki Amrullah Hanafi","Ririn Nafianah, S.Pd","Ali Masihar, S.Ag","Ahmad Mukhsinin, S.Pd.I","Tatik Hidayati, S.Pd","Ebyd Rohmawan, S.Pd","Ebyd Rohmawan, S.Pd","Etik Purwiyanti S.Pd","Zainuri, S.Pd","Abdul Wahab, S.Pd","Heni Wahyuni, S.Pd","Eka Danik Sunarsih, S.Pd","Drs. Bambang Santoso","Citra Ulfa, S.Pd","Lydia Kriestina, S.Pd","Mu’tamarotin, S.Pd","Nanik Masruroh, S.Si","Siti fatimah, S.Pd","ELOK MUASHSHOMAH","MASRUKIN, SE","UMI FARIDAH","MIFTAKHUL FARIDAH, SE","EVI ELIDA PURWATI","NINGSIH, S.Kom","NURUL MASLAKAH","MUKHLISIN, S.Pd","FATWAUDIN ROCHIM, S.Kom","HASAN BOB SAID","SUKADI","MUHAMMAD TEGUH","MUHAMMAD HENDRIK","SAPUTRO","Ilvi Nurdiana Habibah, S.Pd","Muhammad Tajruddin","Budiono","MIFBAKHRUL ARYA MAULANA"];
+let data={};guru.forEach(g=>{data[g]={masuk:"-",status:"Belum Absen",kelas:"kuning"}});
+function render(){let h="";guru.forEach((g,i)=>{let d=data[g];h+='<tr><td>'+(i+1)+'</td><td>'+g+'</td><td>'+d.masuk+'</td><td><span class="badge '+d.kelas+'">'+d.status+'</span></td></tr>'});document.getElementById('tabelGuru').innerHTML=h;let s=document.getElementById('pilihGuru');let s2=document.getElementById('pilihIzin');if(s.options.length==0){guru.forEach(g=>{s.innerHTML+='<option>'+g+'</option>';s2.innerHTML+='<option>'+g+'</option>'})}}render();
+setInterval(()=>{let d=new Date();let t=d.toLocaleTimeString('id-ID');document.getElementById('jamBesar').innerHTML=t.slice(0,5)+'<span>'+t.slice(5)+'</span>';document.getElementById('jam').innerText=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},1000);
 function go(p){['p1','p2','p3'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.getElementById('n1').className=p=='p1'?'on':'';document.getElementById('n2').className=p=='p2'?'on':'';document.getElementById('n3').className=p=='p3'?'on':'';window.scrollTo(0,0)}
-function gantiNama(){document.getElementById('namaTop').innerText=document.getElementById('pilihGuru').value.split(',')[0]}
-function checkIn(){let nama=document.getElementById('pilihGuru').value;let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('in').innerText=jam;let telat=new Date().getHours()>=8;data[nama]={masuk:jam,status:telat?'Telat':'Hadir',kelas:telat?'merah':'hijau2'};document.getElementById('statusAbsen').innerText=telat?'Status: TERLAMBAT 🔴':'Status: Hadir ✅';render();alert('✅ '+nama+' Check-In Berhasil Jam '+jam)}
-function checkOut(){let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('out').innerText=jam;alert('🏠 Check-Out Berhasil Jam '+jam)}
-function getLokasi(){if(navigator.geolocation){document.getElementById('lokasi').innerText='📍 Mendeteksi...';navigator.geolocation.getCurrentPosition(pos=>{document.getElementById('lokasi').innerText='📍 Lokasi: '+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+' (Sumobito)'})}else{document.getElementById('lokasi').innerText='📍 Lokasi: SMPN 1 Sumobito'}}
-function ajukan(){let nama=document.getElementById('pilihIzin').value;let j=document.getElementById('jenis').value;let t=document.getElementById('tgl').value;data[nama]={masuk:'-',status:j,kelas:'kuning'};document.getElementById('riwayat').innerHTML='<p style="font-size:12px;margin-top:6px">📝 '+nama+' - '+j+' • '+t+' • <span class="badge kuning">Menunggu Persetujuan</span></p>';render();alert('✅ Pengajuan '+nama+' ('+j+') Berhasil!')}
+function gantiNama(){document.getElementById('namaTop').innerText=document.getElementById('pilihGuru').value}
+function checkIn(){let nama=document.getElementById('pilihGuru').value;let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('in').innerText=jam;let telat=new Date().getHours()>=8;data[nama]={masuk:jam,status:telat?'Terlambat':'Hadir',kelas:telat?'merah':'hijau2'};document.getElementById('statusAbsen').innerText=telat?'● Terlambat':'● Hadir - Check-In Berhasil';render();alert('Check-In Berhasil: '+nama+' Jam '+jam)}
+function checkOut(){let jam=new Date().toLocaleTimeString('id-ID');document.getElementById('out').innerText=jam;alert('Check-Out Berhasil Jam '+jam)}
+function getLokasi(){if(navigator.geolocation){document.getElementById('lokasi').innerText='Mendeteksi lokasi...';navigator.geolocation.getCurrentPosition(pos=>{document.getElementById('lokasi').innerText='Lokasi: '+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+' (Sumobito)'})}else{document.getElementById('lokasi').innerText='Lokasi: SMPN 1 Sumobito'}}
+function ajukan(){let nama=document.getElementById('pilihIzin').value;let j=document.getElementById('jenis').value;let t=document.getElementById('tgl').value;data[nama]={masuk:'-',status:j,kelas:'kuning'};document.getElementById('riwayat').innerHTML='<p style="font-size:12px;margin-top:6px">'+nama+' - '+j+' • '+t+' • <span class="badge kuning">Menunggu Persetujuan</span></p>';render();alert('Pengajuan '+nama+' ('+j+') Berhasil!')}
 </script></body></html>
