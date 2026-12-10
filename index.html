@@ -42,6 +42,37 @@ function go(p){["p1","p2","p3"].forEach(function(x){document.getElementById(x).c
 function gantiNama(){document.getElementById("namaTop").innerText=document.getElementById("pilihGuru").value}
 function checkIn(){let nama=document.getElementById("pilihGuru").value;let jam=new Date().toLocaleTimeString("id-ID");document.getElementById("in").innerText=jam;let telat=new Date().getHours()>=8;let st=telat?"Terlambat":"Hadir";document.getElementById("statusAbsen").innerText=telat?"Terlambat":"Hadir - Check-In Berhasil";kirim(nama,jam,"-",st);alert("Check-In Berhasil: "+nama+" Jam "+jam)}
 function checkOut(){let nama=document.getElementById("pilihGuru").value;let jam=new Date().toLocaleTimeString("id-ID");document.getElementById("out").innerText=jam;kirim(nama,document.getElementById("in").innerText,jam,"Pulang");alert("Check-Out Berhasil Jam "+jam)}
-function getLokasi(){if(navigator.geolocation){document.getElementById("lokasi").innerText="Mendeteksi lokasi...";navigator.geolocation.getCurrentPosition(function(pos){document.getElementById("lokasi").innerText="Lokasi: "+pos.coords.latitude.toFixed(4)+", "+pos.coords.longitude.toFixed(4)+" (Sumobito)"})}else{document.getElementById("lokasi").innerText="Lokasi: SMPN 1 Sumobito"}}
+let myLat = 0; let myLng = 0; let lokasiOK = false;
+const SEKOLAH_LAT = -7.521085;
+const SEKOLAH_LNG = 112.33188;
+const RADIUS_METER = 300;
+function hitungJarak(lat1, lon1, lat2, lon2){
+  let R = 6371000; let dLat = (lat2-lat1)*Math.PI/180; let dLon = (lon2-lon1)*Math.PI/180;
+  let a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function getLokasi(){
+  if(!navigator.geolocation){ alert("HP tidak mendukung GPS"); return; }
+  document.getElementById("lokasi").innerText = "Mendeteksi lokasi...";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    myLat = pos.coords.latitude; myLng = pos.coords.longitude;
+    let jarak = hitungJarak(myLat, myLng, SEKOLAH_LAT, SEKOLAH_LNG);
+    if(jarak <= RADIUS_METER){
+      lokasiOK = true;
+      document.getElementById("lokasi").innerText = "Lokasi TERKUNCI: Di Sekolah (" + Math.round(jarak) + "m dari gerbang) - Boleh Absen";
+    } else {
+      lokasiOK = false;
+      document.getElementById("lokasi").innerText = "Di Luar Sekolah! Jarak " + Math.round(jarak) + "m - Tidak Boleh Absen";
+    }
+  }, function(){ alert("Tolong aktifkan GPS / Izinkan Lokasi di Chrome!"); });
+}
+function checkIn(){
+  if(!lokasiOK){
+    alert("DITOLAK! Kamu tidak ada di sekolah.\n\nSilakan ke sekolah dulu, lalu klik tombol 'Perbarui Lokasi' sampai muncul 'Lokasi TERKUNCI: Di Sekolah'.\n\nKalau kamu di rumah, tidak bisa Check-In.");
+    getLokasi();
+    return;
+  }
+  let nama=document.getElementById("pilihGuru").value;let jam=new Date().toLocaleTimeString("id-ID");document.getElementById("in").innerText=jam;let telat=new Date().getHours()>=8;let st=telat?"Terlambat":"Hadir";document.getElementById("statusAbsen").innerText=telat?"Terlambat":"Hadir - Check-In Berhasil";kirim(nama,jam,"-",st);alert("Check-In Berhasil: "+nama+" Jam "+jam+" - Lokasi: Di Sekolah");
+}
 function ajukan(){let nama=document.getElementById("pilihIzin").value;let j=document.getElementById("jenis").value;let t=document.getElementById("tgl").value;document.getElementById("riwayat").innerHTML="<p style=font-size:12px;margin-top:6px>"+nama+" - "+j+" - "+t+" - <span class=badge kuning>Menunggu Persetujuan</span></p>";kirim(nama,"-","-",j+" - "+t);alert("Pengajuan "+nama+" ("+j+") Berhasil! Tersimpan di Sheets dan Rekap")}
 </script></body></html>
